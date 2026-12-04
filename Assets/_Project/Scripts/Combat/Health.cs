@@ -62,4 +62,23 @@ public class Health : MonoBehaviour, IDamageable
         CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0, maxHealth);
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
+
+    /// <summary>
+    /// Raises the maximum health and heals by the same amount,
+    /// so an upgrade feels like an immediate reward.
+    /// </summary>
+    public void SetMaxHealth(int newMax, bool healDifference)
+    {
+        int difference = newMax - maxHealth;
+        maxHealth = Mathf.Max(1, newMax);
+        if (healDifference && difference > 0)
+        {
+            CurrentHealth = Mathf.Clamp(CurrentHealth + difference, 0, maxHealth);
+        }
+        else
+        {
+            CurrentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
+        }
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
 }

@@ -9,8 +9,8 @@ public class EquipmentManager : MonoBehaviour
     [SerializeField] private int baseAttackPower = 5;
     public WeaponData EquippedWeapon { get; private set; }
     // Read by PlayerCombat every time an attack lands
-    public int TotalAttackPower =>
-    baseAttackPower + (EquippedWeapon == null ? 0 : EquippedWeapon.attackPower);
+    //public int TotalAttackPower =>
+    //baseAttackPower + (EquippedWeapon == null ? 0 : EquippedWeapon.attackPower);
     public event Action<WeaponData> OnWeaponChanged;
     private GameObject _weaponInstance;
     public void Equip(WeaponData weapon)

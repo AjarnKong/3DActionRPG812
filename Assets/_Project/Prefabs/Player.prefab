@@ -500,6 +500,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4627710708065481513}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -155715356434931881}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1357377385074611282}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6664941978117146311}
   m_SourcePrefab: {fileID: 100100000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
 --- !u!1 &1240749805642176025 stripped
 GameObject:
@@ -742,9 +751,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   input: {fileID: 3117158110765969358}
   weaponDealer: {fileID: 3031312457930990687}
+  stats: {fileID: -1357377385074611282}
   maxCombo: 3
   comboResetTime: 1.5
-  equipment: {fileID: 7182769272169419008}
 --- !u!114 &-8846880420296314048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -817,6 +826,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TransactionService
   inventory: {fileID: -5843254547780310382}
   currency: {fileID: 37457248243583285}
+--- !u!114 &-155715356434931881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240749805642176025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bc410fe14e8c3b4794a32eff0ca8662, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeSystem
+  maxLevel: 5
+  baseCost: 80
+  costMultiplier: 1.8
+  bonusPerLevel: 3
+--- !u!114 &-1357377385074611282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240749805642176025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf808652aa5ef545beb0bfdf1b09ecb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
+  baseMaxHealth: 100
+  baseAttack: 5
+  baseDefense: 2
+  healthPerLevel: 20
+  attackPerLevel: 2
+  defensePerLevel: 1
+  baseCost: 60
+  costMultiplier: 1.5
+  maxStatLevel: 10
+  equipment: {fileID: 7182769272169419008}
+  weaponUpgrades: {fileID: -155715356434931881}
+--- !u!114 &-6664941978117146311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240749805642176025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5df7fd51cc56ca14592a7bc0967de837, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatsHealthLink
+  stats: {fileID: -1357377385074611282}
 --- !u!4 &1906104507173932195 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
